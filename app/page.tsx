@@ -7,6 +7,7 @@ import LagoonSplit from '@/components/LagoonSplit';
 import Log from '@/components/Log';
 import Nav from '@/components/Nav';
 import Pin from '@/components/Pin';
+import Scaffold from '@/components/Scaffold';
 import Scene from '@/components/Scene';
 import Stack from '@/components/Stack';
 import { companyWork, projects, type ProjectId } from '@/content/projects';
@@ -131,6 +132,24 @@ export default function Home() {
             <div className="wrap">
               <h2 className="h2">Tools I built for the team</h2>
               <div className="mt-16 space-y-28">
+                <article className="row">
+                  <div>
+                    <h3 className="h3">create-vandslab-app</h3>
+                    <p className="mt-4 max-w-[46ch]">
+                      An npm package that starts our new projects. Pick a frontend and a
+                      backend, and it sets up a Turborepo with both, Dockerfiles included.
+                    </p>
+                    <p className="mt-4">
+                      <a
+                        href="https://www.npmjs.com/package/create-vandslab-app"
+                        className="link"
+                      >
+                        See it on npm
+                      </a>
+                    </p>
+                  </div>
+                  <Scaffold />
+                </article>
                 <article className="row">
                   <div>
                     <h3 className="h3">Deployment automation</h3>

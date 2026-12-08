@@ -802,6 +802,29 @@
     border-radius: 0.35rem;
     background: var(--page);
   }
+  .pick {
+    position: relative;
+    padding: 0.35rem 0.85rem;
+    border-radius: 0.4rem;
+    background: var(--page);
+    cursor: pointer;
+  }
+  .pick:hover {
+    background: var(--line);
+  }
+  .pick:has(:checked) {
+    background: var(--accent);
+    color: var(--page);
+    font-weight: 500;
+  }
+  .pick:has(:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .fresh {
+    display: inline-block;
+    color: var(--accent);
+  }
 
   .split {
     position: relative;
@@ -930,7 +953,8 @@
     .dot-now {
       animation: head 2.4s ease-in-out infinite;
     }
-    .chip {
+    .chip,
+    .fresh {
       animation: pop 350ms cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
     }
     .shot .rise {
