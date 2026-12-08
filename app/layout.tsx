@@ -1,44 +1,30 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Familjen_Grotesk } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/providers/theme-provider';
-import { Toaster } from '@/components/ui/sonner';
 
-const inter = Inter({
-  variable: '--font-inter',
-  subsets: ['latin'],
+const familjen = Familjen_Grotesk({
+  variable: '--font-familjen',
+  subsets: ['latin', 'latin-ext'],
 });
 
+const title = 'Péter Dobi, full-stack developer';
+const description =
+  'Immunologist turned full-stack developer. Péter Dobi builds web, desktop and mobile software at VandsLAB in Hungary.';
+
 export const metadata: Metadata = {
-  title: 'Péter Dobi - Full-Stack Developer Portfolio',
-  description:
-    'Portfolio of Peter Dobi, a motivated full-stack developer specializing in JavaScript, Node.js, Express, React, MySQL, and C#. Discover projects, skills, and contact information.',
+  title,
+  description,
   icons: {
     icon: '/favicon.ico',
     apple: '/apple-touch-icon.ico',
   },
-  keywords: [
-    'Peter Dobi',
-    'Portfolio',
-    'Full-Stack Developer',
-    'JavaScript',
-    'Node.js',
-    'Express',
-    'React',
-    'MySQL',
-    'C#',
-    'Web Development',
-    'Software Developer',
-    'TypeScript',
-  ],
-  authors: [{ name: 'Peter Dobi' }],
-  creator: 'Peter Dobi',
+  authors: [{ name: 'Péter Dobi' }],
   openGraph: {
-    title: 'Peter Dobi - Full-Stack Developer Portfolio',
-    description:
-      'Explore the projects and skills of Péter Dobi, a full-stack developer passionate about building modern, scalable applications.',
+    title,
+    description,
     url: 'https://skaikru-portfolio.vercel.app',
-    siteName: 'Péter Dobi Portfolio',
+    siteName: 'Péter Dobi',
     locale: 'en_US',
     type: 'website',
   },
@@ -50,13 +36,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`${inter.variable} antialiased`}>
-        <ThemeProvider attribute={'class'} defaultTheme="dark" enableSystem>
+    <html lang="en" className={familjen.variable} suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {children}
         </ThemeProvider>
       </body>
-      <Toaster richColors />
     </html>
   );
 }
